@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
   <meta charset="utf-8">
@@ -10,47 +10,101 @@
       padding: 0;
     }
 
-    body {
-      width: 360px;
-      font-family: "Google Sans", "Segoe UI", Roboto, -apple-system, sans-serif;
-      font-size: 13px;
-      color: #202124;
-      background: #f8f9fa;
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-soft: #e8f0fe;
+      --success: #1e8e3e;
+      --success-soft: #e6f4ea;
+      --danger: #d93025;
+      --danger-soft: #fce8e6;
+      --text-main: #1f2937;
+      --text-muted: #5f6368;
+      --text-subtle: #8a94a6;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
-    /* ── Header ── */
+    body {
+      width: 100%;
+      min-width: 320px;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--text-main);
+      background: var(--bg-page);
+      padding-bottom: 16px;
+    }
+
+    /* ── 顶部标题栏 ── */
     .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 16px;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(26, 115, 232, 0.22);
+    }
+
+    .header-left {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      padding: 14px 16px;
-      background: #1a73e8;
-      color: #fff;
+      min-width: 0;
     }
 
     .header-title {
       font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
     }
 
     .header-subtitle {
       font-size: 11px;
-      opacity: 0.85;
+      opacity: 0.88;
+      white-space: nowrap;
     }
 
-    /* ── Content ── */
+    .header-badge {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* ── 主体布局 ── */
     .content {
       padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* ── Card ── */
     .card {
-      background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 1px 2px rgba(60, 64, 67, 0.08);
-      padding: 16px;
-      margin-bottom: 12px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .card-label {
@@ -59,118 +113,197 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: #5f6368;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
     }
 
     .card-label svg {
       flex-shrink: 0;
     }
 
-    .hint-text {
+    .shortcut-hint {
       font-size: 11px;
-      color: #9aa0a6;
-      margin-top: 6px;
+      color: var(--text-subtle);
+      white-space: nowrap;
     }
 
-    /* ── Textarea ── */
+    /* ── 输入框 ── */
     textarea {
       width: 100%;
-      height: 200px;
-      font-family: "Courier New", Courier, monospace;
+      height: 145px;
+      min-height: 100px;
+      font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
       font-size: 12px;
-      padding: 12px;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: var(--radius-control);
       resize: vertical;
       line-height: 1.5;
-      color: #202124;
-      background: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      transition: box-shadow 0.2s, background 0.2s;
     }
 
     textarea:focus {
-      border-color: #1a73e8;
-      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.28);
       outline: none;
     }
 
-    /* ── Buttons ── */
+    /* ── 注入位置与说明 ── */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-main);
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+
+    /* ── 按钮系统 ── */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 20px;
+      gap: 5px;
+      padding: 8px 12px;
       border: none;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: var(--radius-control);
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
       font-family: inherit;
+      white-space: nowrap;
     }
 
-    .btn-primary {
-      background: #1a73e8;
-      color: #fff;
-      box-shadow: 0 1px 3px rgba(26, 115, 232, 0.3);
-    }
-
-    .btn-primary:hover {
-      background: #1557b0;
-      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.35);
-    }
-
-    .btn-primary:disabled {
+    .btn:disabled {
       background: #e8eaed;
       color: #9aa0a6;
       box-shadow: none;
       cursor: not-allowed;
     }
 
-    .btn-outlined {
-      background: transparent;
-      border: 1px solid #dadce0;
-      color: #1a73e8;
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(26, 115, 232, 0.28);
     }
 
-    .btn-outlined:hover {
-      background: rgba(26, 115, 232, 0.04);
-      border-color: #1a73e8;
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.34);
     }
 
-    .btn-text {
-      background: transparent;
-      border: none;
-      color: #5f6368;
-      padding: 9px 12px;
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
-    .btn-text:hover {
-      background: rgba(0, 0, 0, 0.04);
+    .btn-soft:hover:not(:disabled) {
+      background: #d2e3fc;
+    }
+
+    .btn-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-neutral:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #fad2cf;
+    }
+
+    .btn-success-soft {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-xs {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
     }
 
     .btn-full {
       width: 100%;
     }
 
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-row > .btn {
+      flex: 1;
+      min-width: 0;
+    }
+
     .action-area {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .upload-hint {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      color: #d93025;
-      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 7px 10px;
+      border-radius: 7px;
       line-height: 1.4;
     }
 
@@ -178,15 +311,24 @@
       flex-shrink: 0;
     }
 
-    /* ── Progress ── */
+    .local-upload-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .local-upload-row > .btn {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ── 进度提示 ── */
     #progress {
       display: none;
-      margin-bottom: 12px;
-      padding: 12px 16px;
-      background: #e8f0fe;
-      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--primary-soft);
+      border-radius: var(--radius-control);
       font-size: 12px;
-      color: #1a73e8;
+      color: var(--primary);
     }
 
     #progressText {
@@ -196,10 +338,10 @@
     }
 
     .progress-spinner {
-      width: 14px;
-      height: 14px;
-      border: 2px solid rgba(26, 115, 232, 0.2);
-      border-top-color: #1a73e8;
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(26, 115, 232, 0.22);
+      border-top-color: var(--primary);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       flex-shrink: 0;
@@ -211,20 +353,75 @@
       }
     }
 
-    /* ── Image Card ── */
+    /* ── 图片处理区 ── */
     #imageActionArea {
-      animation: fadeSlideUp 0.3s ease;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .image-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .image-status-text {
       font-size: 12px;
-      color: #5f6368;
-      margin-bottom: 8px;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
 
-    /* ── Image List ── */
+    .image-status-text .failed-count {
+      color: var(--danger);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    /* ── 批量操作工具栏 ── */
+    .batch-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-control);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .batch-copy-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .format-select {
+      height: 32px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      flex-shrink: 0;
+    }
+
+    .format-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.25);
+    }
+
+    .batch-copy-row > .btn {
+      flex: 1;
+      height: 32px;
+    }
+
+    /* ── 图片列表 ── */
     .image-list {
-      max-height: 180px;
+      max-height: 320px;
       overflow-y: auto;
     }
 
@@ -235,14 +432,148 @@
     .image-list-item {
       display: flex;
       align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px solid #f1f3f4;
-      gap: 8px;
-      animation: fadeSlideUp 0.25s ease;
+      padding: 7px 2px;
+      border-bottom: 1px solid #eef2f6;
+      gap: 6px;
+      animation: fadeSlideUp 0.2s ease;
     }
 
     .image-list-item:last-child {
       border-bottom: none;
+    }
+
+    .image-thumb {
+      position: relative;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-subtle);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .image-thumb.zoomable {
+      cursor: zoom-in;
+    }
+
+    .image-thumb.zoomable:hover {
+      transform: scale(1.04);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    }
+
+    .image-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-thumb-placeholder {
+      width: 18px;
+      height: 18px;
+      opacity: 0.72;
+    }
+
+    /* ── 大图预览弹层 ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeSlideUp 0.16s ease;
+    }
+
+    .lightbox-panel {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      min-height: 120px;
+      max-height: 62vh;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lightbox-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .lightbox-dims {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lightbox-actions > .btn {
+      flex: 1;
+    }
+
+    .image-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .image-name-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
     }
 
     .image-name {
@@ -255,64 +586,91 @@
     }
 
     .image-name.matched {
-      color: #1e8e3e;
+      color: var(--success);
     }
 
     .image-name.missing {
-      color: #d93025;
+      color: var(--text-main);
+    }
+
+    .image-name.pending {
+      color: var(--primary);
     }
 
     .image-name.failed {
-      color: #9aa0a6;
-      text-decoration: line-through;
+      color: var(--danger);
+    }
+
+    .dup-badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .error-reason {
+      font-size: 10px;
+      color: var(--danger);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .copy-btn {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      display: flex;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       border: none;
       background: transparent;
-      border-radius: 50%;
+      border-radius: 6px;
       cursor: pointer;
-      color: #5f6368;
-      transition: all 0.2s ease;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
       padding: 0;
     }
 
     .copy-btn:hover {
-      background: rgba(26, 115, 232, 0.08);
-      color: #1a73e8;
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     .copy-btn.copied {
-      color: #1e8e3e;
+      color: var(--success);
+      background: var(--success-soft);
     }
 
     .copy-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
 
     .status-badge {
       flex-shrink: 0;
       font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
       font-weight: 500;
     }
 
     .badge-missing {
-      background: #fce8e6;
-      color: #d93025;
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
-    .badge-failed {
-      background: #f1f3f4;
-      color: #9aa0a6;
+    .badge-pending {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-skip {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
     }
 
     /* ── Toast ── */
@@ -321,24 +679,31 @@
       top: 0;
       left: 0;
       right: 0;
-      padding: 10px 16px;
+      padding: 10px 14px;
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       display: none;
       z-index: 100;
-      animation: slideDown 0.3s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+      animation: slideDown 0.25s ease;
     }
 
     #toast.success {
       display: block;
-      background: #1e8e3e;
+      background: var(--success);
       color: #fff;
     }
 
     #toast.error {
       display: block;
-      background: #d93025;
+      background: var(--danger);
+      color: #fff;
+    }
+
+    #toast.info {
+      display: block;
+      background: var(--primary);
       color: #fff;
     }
 
@@ -355,7 +720,7 @@
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(5px);
       }
 
       to {
@@ -370,22 +735,38 @@
   <div id="toast"></div>
 
   <header class="header">
-    <span class="header-title">HTML2Article</span>
-    <span class="header-subtitle">微信图文注入工具</span>
+    <div class="header-left">
+      <span class="header-title">HTML2Article</span>
+      <span class="header-subtitle">微信图文助手</span>
+    </div>
+    <span class="header-badge">v1.2</span>
   </header>
 
   <main class="content">
     <section class="card">
-      <label class="card-label">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-        </svg>
-        HTML 代码
-      </label>
-      <textarea id="htmlInput" placeholder="粘贴 HTML 代码..."></textarea>
-      <div class="hint-text">Ctrl + Enter 快速注入</div>
+      <div class="card-header">
+        <label class="card-label" for="htmlInput">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          HTML 代码
+        </label>
+        <span class="shortcut-hint">Ctrl + Enter 注入</span>
+      </div>
+
+      <textarea id="htmlInput" placeholder="粘贴 HTML 代码或整页源代码..."></textarea>
+
+      <div class="meta-row">
+        <span class="meta-label">插入位置</span>
+        <div id="insertModeGroup" class="segmented" role="group" aria-label="插入位置">
+          <button type="button" class="seg-btn active" data-mode="prepend">开头</button>
+          <button type="button" class="seg-btn" data-mode="append">末尾</button>
+          <button type="button" class="seg-btn" data-mode="replace">替换全文</button>
+        </div>
+      </div>
+
       <div id="actionArea" class="action-area">
         <div id="uploadHint" class="upload-hint" style="display:none">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -394,10 +775,20 @@
             <line x1="12" y1="8" x2="12" y2="12" />
             <line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
-          本地图片需要先上传才可以注入到正文哦~
+          <span>本地图片上传后即可注入正文</span>
         </div>
-        <button id="primaryBtn" class="btn btn-primary btn-full" style="display:none">上传图片</button>
-        <button id="secondaryBtn" class="btn btn-primary btn-full" disabled>注入到正文</button>
+
+        <div id="localUploadRow" class="local-upload-row" style="display:none">
+          <button type="button" id="uploadFolderBtn" class="btn btn-primary btn-sm">选择文件夹上传</button>
+          <button type="button" id="uploadFilesBtn" class="btn btn-soft btn-sm">选择图片文件</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="injectBtn" class="btn btn-primary" disabled>注入到正文</button>
+          <button type="button" id="copyRichBtn" class="btn btn-neutral" disabled>复制富文本</button>
+        </div>
+
+        <button type="button" id="clearBtn" class="btn btn-neutral btn-sm btn-full" style="display:none">清空内容</button>
       </div>
     </section>
 
@@ -405,20 +796,59 @@
       <span id="progressText"></span>
     </div>
 
-    <section id="imageActionArea" class="card" style="display:none">
-      <div class="card-label">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <polyline points="21 15 16 10 5 21" />
-        </svg>
-        图片处理
+    <section id="imageActionArea" class="card">
+      <div class="card-header" style="margin-bottom:8px">
+        <div class="card-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          图片处理
+        </div>
+        <button type="button" id="retryAllBtn" class="btn btn-danger-soft btn-xs" style="display:none">重试全部失败</button>
       </div>
-      <div id="imageStatus" class="image-status-text"></div>
+
+      <div class="image-status-row">
+        <div id="imageStatus" class="image-status-text">粘贴含图片的 HTML 后自动识别上传</div>
+      </div>
+
+      <div id="batchToolbar" class="batch-toolbar">
+        <div class="btn-row">
+          <button type="button" id="replaceInputBtn" class="btn btn-soft btn-sm" disabled>替换输入框链接</button>
+          <button type="button" id="copyReplacedHtmlBtn" class="btn btn-neutral btn-sm" disabled>复制替换后 HTML</button>
+        </div>
+        <div class="batch-copy-row">
+          <select id="batchCopyFormat" class="format-select" aria-label="批量链接格式">
+            <option value="urls">纯链接</option>
+            <option value="mapping">名称映射</option>
+            <option value="markdown">Markdown</option>
+            <option value="json">JSON</option>
+          </select>
+          <button type="button" id="copyAllLinksBtn" class="btn btn-primary btn-sm" disabled>复制全部链接</button>
+        </div>
+      </div>
+
       <div id="imageList" class="image-list"></div>
     </section>
   </main>
+
+  <div id="imageLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <div class="lightbox-panel">
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="预览大图" referrerpolicy="no-referrer">
+      </div>
+      <div class="lightbox-info">
+        <span id="lightboxTitle" class="lightbox-title"></span>
+        <span id="lightboxDims" class="lightbox-dims"></span>
+      </div>
+      <div class="lightbox-actions">
+        <button type="button" id="lightboxCopyBtn" class="btn btn-primary btn-sm" style="display:none">复制链接</button>
+        <button type="button" id="lightboxCloseBtn" class="btn btn-neutral btn-sm">关闭</button>
+      </div>
+    </div>
+  </div>
 
   <script src="css-inline.js"></script>
   <script src="image-handler.js"></script>
